@@ -1,0 +1,24 @@
+# After Effects
+*.aep
+*.aepx
+*.bak
+Adobe After Effects Auto-Save/
+
+# Multimedia (Audio/Video)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.aac
+*.m4a
+*.flac
+*.ogg
+
+# Directories
+dist.test/
+fixtures/
+test-project/
+

@@ -1,0 +1,26 @@
+{
+    "name": "kt-core",
+    "version": "1.3.0",
+    "description": "",
+    "author": "Miguel de Mendoza",
+    "main": "src/index.ts",
+    "license": "MIT",
+    "scripts": {
+        "build": "kt-build",
+        "build-tests": "kt-build build-tests",
+        "debug-build-tests": "kt-build debug-build-tests"
+    },
+    "files": [
+        "src",
+        "tsconfig.json"
+    ],
+    "dependencies": {
+        "types-for-adobe": "^7.2.2",
+        "typescript": "^4.6.4"
+    },
+    "devDependencies": {
+        "kt-extendscript-builder": "^1.0.0",
+        "kt-testing-suite-core": "^1.7.7",
+        "prettier": "^3.6.2"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "compilerOptions": {
+        "target": "ES2015",
+        "module": "CommonJS",
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "lib": [],
+        "sourceMap": true,
+        "types": [
+            "./src/lib/kt-types",
+            "./src/lib/patterns",
+            "./node_modules/types-for-adobe/shared/global",
+            "./node_modules/types-for-adobe/shared/JavaScript"
+        ]
+    },
+    "include": ["src"]
+}

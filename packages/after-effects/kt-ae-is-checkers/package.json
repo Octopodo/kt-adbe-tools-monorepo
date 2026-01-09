@@ -1,0 +1,26 @@
+{
+    "name": "kt-ae-is-checkers",
+    "version": "1.0.7",
+    "description": "Extendscript type checkers for After Effects",
+    "author": "Miguel de Mendoza",
+    "main": "src/index.ts",
+    "license": "MIT",
+    "scripts": {
+        "build": "kt-build",
+        "build-tests": "kt-build build-tests",
+        "debug-build-tests": "kt-build debug-build-tests"
+    },
+    "files": [
+        "src",
+        "tsconfig.json"
+    ],
+    "dependencies": {
+        "kt-core": "*"
+    },
+    "devDependencies": {
+        "kt-extendscript-builder": "*",
+        "kt-testing-suite-ae": "*",
+        "kt-testing-suite-core": "^1.7.6",
+        "prettier": "^3.6.2"
+    }
+}

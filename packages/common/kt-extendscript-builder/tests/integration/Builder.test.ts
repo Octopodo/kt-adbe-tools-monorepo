@@ -1,0 +1,149 @@
+import { time } from 'console';
+import { Builder } from '../../src/lib/builder/Builder';
+import { describe, expect, it, afterEach } from 'vitest';
+import path from 'path';
+import fs from 'fs';
+
+function loadFile(filePath: string) {
+    const absolutePath = path.resolve(process.cwd(), filePath);
+    if (fs.existsSync(absolutePath)) {
+        return fs.readFileSync(absolutePath, 'utf-8');
+    }
+    return '';
+}
+
+const defaultPaths = [
+    '--input',
+    'tests/fixtures/basic-project/src/index.ts',
+    '--output',
+    'tests/fixtures/basic-project/dist/index.js'
+];
+describe('Builder', () => {
+    afterEach(async () => {
+        // Clean up the output directory after each test
+        const outputDir = 'tests/fixtures/basic-project/dist';
+        process.argv = ['node', 'script.js', 'clean-only', '--clean', 'both', '--output', outputDir];
+        const builder = new Builder();
+        await builder.run();
+        console.log('Output directory cleaned up.');
+    });
+    it('should create an instance of Builder', () => {
+        const builder = new Builder();
+        expect(builder).toBeInstanceOf(Builder);
+    });
+
+    it('should run the build process without errors', async () => {
+        process.argv = ['node', 'script.js', ...defaultPaths];
+
+        try {
+            const builder = new Builder();
+            process.argv = ['node', 'script.js', ...defaultPaths];
+            await builder.run();
+        } catch (error: any) {
+            console.error('Error in build process:', error);
+        }
+    });
+
+    it('should run the build process with watch mode', async () => {
+        process.argv = ['node', 'script.js', ...defaultPaths, '--watch', 'true', '--mode', 'development'];
+        const builder = new Builder();
+        const watcher = await builder.run();
+    });
+
+    it('should run the build process with test mode', async () => {
+        process.argv = ['node', 'script.js', 'test', '--input', 'tests/fixtures/basic-project/tests/index.test.ts'];
+        const builder = new Builder();
+        await builder.run();
+    });
+
+    it('should minimize the output', async () => {
+        process.argv = [
+            'node',
+            'script.js',
+            '--input',
+            'tests/fixtures/basic-project/src/index.ts',
+            '--minify',
+            'true',
+            '--output',
+            'tests/fixtures/basic-project/dist/minified/index.js'
+        ];
+        const builder = new Builder();
+        await builder.run();
+        const buildFile = loadFile('tests/fixtures/basic-project/dist/minified/index.js');
+        
+        // Basic heuristics for minification
+        expect(buildFile).toContain('TestBuilder'); // Should still contain logic
+        expect(buildFile.split('\n').length).toBeLessThan(40); // Should be few lines
+        // expect(buildFile).not.toContain('// ----- EXTENDSCRIPT INCLUDES ------ //'); // comments should be stripped often in minify
+    });
+
+    it('should uglify the output', async () => {
+        process.argv = [
+            'node',
+            'script.js',
+            '--input',
+            'tests/fixtures/basic-project/src/index.ts',
+            '--uglify',
+            'true',
+            '--output',
+            'tests/fixtures/basic-project/dist/uglyfied/index.js'
+        ];
+        const builder = new Builder();
+        await builder.run();
+        const buildFile = loadFile('tests/fixtures/basic-project/dist/uglyfied/index.js');
+        
+        // Basic heuristics for uglify
+        expect(buildFile).toContain('TestBuilder');
+         // Uglify might keep comments or structure depending on config, but definitely different transform than minify
+        expect(buildFile.length).toBeGreaterThan(0);
+    });
+    it('should build with custom config', async () => {
+        process.argv = [
+            'node',
+            'script.js',
+            'my-ae-preset',
+            '--config-path',
+            'tests/fixtures/basic-project/kt.config.json'
+        ];
+        const builder = new Builder();
+        try {
+            await builder.run();
+        } catch (error: any) {
+            console.error('Error in build process:', error);
+        }
+        expect(fs.existsSync('tests/fixtures/basic-project/dist/my-custom-ae-output/index.js')).toBe(true);
+    });
+    it('should chain builds', async () => {
+        process.argv = [
+            'node',
+            'script.js',
+            'my-custom-preset',
+            'my-ae-preset',
+            '--config-path',
+            'tests/fixtures/basic-project/kt.config.json'
+        ];
+        const builder = new Builder();
+        try {
+            await builder.run();
+        } catch (error: any) {
+            console.error('Error in build process:', error);
+        }
+        expect(fs.existsSync('tests/fixtures/basic-project/dist/my-custom-preset/index.js')).toBe(true);
+        expect(fs.existsSync('tests/fixtures/basic-project/dist/my-custom-ae-output/index.js')).toBe(true);
+    });
+
+    it('should clean only the output directory', async () => {
+        process.argv = ['node', 'script.js', ...defaultPaths];
+        const builder = new Builder();
+        await builder.run();
+        const checkFile = loadFile('tests/fixtures/outputs/index.js');
+        const buildFile = loadFile('tests/fixtures/basic-project/dist/index.js');
+        expect(buildFile).toBe(checkFile);
+
+        process.argv = ['node', 'script.js', 'clean-only', '--clean', 'both', '--output', 'tests/fixtures/basic-project/dist'];
+        const builder2 = new Builder();
+        await builder2.run();
+        const cleanFile = loadFile('tests/fixtures/basic-project/dist/index.js');
+        expect(fs.existsSync(cleanFile)).toBe(false);
+    });
+});

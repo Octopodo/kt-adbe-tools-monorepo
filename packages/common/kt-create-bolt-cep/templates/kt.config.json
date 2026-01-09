@@ -1,0 +1,15 @@
+{
+    "kt-build-tests": {
+        "input": "src/jsx/tests/tests.ts",
+        "output": "dist.test/index.test.js",
+        "watch": false,
+        "uglify": true,
+        "minify": true
+    },
+    "kt-debug-build-tests": {
+        "input": "src/jsx/tests/tests.ts",
+        "output": "dist.test/index.test.js",
+        "watch": false,
+        "uglify": false
+    }
+}

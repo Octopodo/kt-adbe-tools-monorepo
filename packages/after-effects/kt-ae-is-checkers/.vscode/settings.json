@@ -1,0 +1,28 @@
+{
+    "prettier.tabWidth": 4,
+    "prettier.useTabs": false,
+    "prettier.printWidth": 80,
+
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "workbench.colorCustomizations": {
+        "activityBar.activeBackground": "#e1b7ea",
+        "activityBar.background": "#e1b7ea",
+        "activityBar.foreground": "#15202b",
+        "activityBar.inactiveForeground": "#15202b99",
+        "activityBarBadge.background": "#94822b",
+        "activityBarBadge.foreground": "#e7e7e7",
+        "commandCenter.border": "#15202b99",
+        "sash.hoverBorder": "#e1b7ea",
+        "statusBar.background": "#d090de",
+        "statusBar.foreground": "#15202b",
+        "statusBarItem.hoverBackground": "#bf69d2",
+        "statusBarItem.remoteBackground": "#d090de",
+        "statusBarItem.remoteForeground": "#15202b",
+        "titleBar.activeBackground": "#d090de",
+        "titleBar.activeForeground": "#15202b",
+        "titleBar.inactiveBackground": "#d090de99",
+        "titleBar.inactiveForeground": "#15202b99"
+    },
+    "peacock.color": "#d090de"
+}

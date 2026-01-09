@@ -1,0 +1,30 @@
+{
+    "name": "kt-ae-tools-layers",
+    "version": "1.0.0",
+    "description": "Layer tools to After Effects",
+    "author": "Miguel de Mendoza",
+    "main": "src/index.ts",
+    "license": "MIT",
+    "scripts": {
+        "build": "kt-build",
+        "build-tests": "kt-build build-tests",
+        "debug-build-tests": "kt-build debug-build-tests"
+    },
+    "files": [
+        "src/**/*.ts",
+        "!src/tests/**",
+        "tsconfig.json",
+        "README.md"
+    ],
+    "dependencies": {
+        "kt-ae-is-checkers": "^1.0.6",
+        "kt-core": "*"
+    },
+    "devDependencies": {
+        "kt-ae-tools-project": "^1.0.20",
+        "kt-extendscript-builder": "*",
+        "kt-testing-suite-ae": "*",
+        "kt-testing-suite-core": "^1.7.7",
+        "prettier": "^3.6.2"
+    }
+}

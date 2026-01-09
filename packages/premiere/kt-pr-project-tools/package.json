@@ -1,0 +1,26 @@
+{
+    "name": "kt-pr-tools-ptoject",
+    "version": "0.0.1",
+    "description": "Project tools for Premiere Pro",
+    "author": "Miguel de Mendoza",
+    "main": "src/index.ts",
+    "license": "MIT",
+    "scripts": {
+        "build": "kt-build",
+        "build-tests": "kt-build build-tests",
+        "debug-build-tests": "kt-build debug-build-tests"
+    },
+    "files": [
+        "src",
+        "tsconfig.json"
+    ],
+    "dependencies": {
+        "kt-core": "*",
+        "kt-io": "^1.1.0",
+        "prettier": "^3.7.4"
+    },
+    "devDependencies": {
+        "kt-extendscript-builder": "*",
+        "kt-testing-suite-core": "*"
+    }
+}

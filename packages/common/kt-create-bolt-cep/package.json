@@ -1,0 +1,33 @@
+{
+  "name": "kt-create-bolt-cep",
+  "version": "1.0.1",
+  "description": "Wrapper for create-bolt-cep to integrate kt ecosystem",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "kt-create-bolt-cep": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["bolt-cep", "cep", "adobe", "extension"],
+  "author": "KT Team",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-repo/kt-create-bolt-cep"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "package.json"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

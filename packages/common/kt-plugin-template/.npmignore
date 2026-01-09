@@ -1,0 +1,5 @@
+template/package.json
+.vscode
+.gitignore
+!template/.npmignore
+!template/.gitignore

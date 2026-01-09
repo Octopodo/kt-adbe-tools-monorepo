@@ -1,0 +1,19 @@
+# Exclude source files
+src/
+
+# Exclude development files
+node_modules/
+.git/
+.gitignore
+*.log
+.DS_Store
+
+# Exclude build artifacts not in dist
+tsconfig.json
+.prettierrc
+.eslintrc
+
+# Exclude test files if any
+tests/
+
+# Include only what's in package.json files
