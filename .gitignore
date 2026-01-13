@@ -22,3 +22,5 @@ dist.test/
 fixtures/
 test-project/
 
+node_modules/
+pnpm-lock.yaml

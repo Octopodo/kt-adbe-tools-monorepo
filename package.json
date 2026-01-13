@@ -1,0 +1,14 @@
+{
+  "name": "kt-monorepo",
+  "version": "1.0.0",
+  "description": "Monorepo for KT ExtendScript and Tooling packages",
+  "private": true,
+  "scripts": {
+    "test:all": "pnpm -r run test",
+    "build:all": "pnpm -r run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "types-for-adobe": "^7.2.2"
+  }
+}

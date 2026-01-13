@@ -22,9 +22,9 @@
         "kt-io": "^1.0.5"
     },
     "devDependencies": {
-        "kt-extendscript-builder": "*",
-        "kt-testing-suite-ae": "^1.0.0",
-        "kt-testing-suite-core": "^1.7.6",
+        "kt-extendscript-builder": "workspace:*",
+        "kt-testing-suite-ae": "workspace:*",
+        "kt-testing-suite-core": "workspace:*",
         "prettier": "^3.6.2"
     }
 }

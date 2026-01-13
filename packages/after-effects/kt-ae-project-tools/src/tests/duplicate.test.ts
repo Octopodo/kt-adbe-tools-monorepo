@@ -87,8 +87,7 @@ describe("KT_Project.duplicate Tests", () => {
         //check contents
         const dupFolder = dup[0] as FolderItem;
         createdItems.push(dupFolder);
-        const dupComp1 = KT_Project.find.comps({
+        
             
     });
-});
-
+})

@@ -76,11 +76,11 @@ class KT_ProjectDuplicate {
         return duplicates;
     };
 
-    private static _duplicateComp = (comp: CompItem): CompItem | false => {
+    private static __duplicateComp = (comp: CompItem): CompItem | false => {
         return comp.duplicate() as CompItem;
     };
 
-    private static _duplicateFolder = (folder: FolderItem): FolderItem | false => {
+    private static __duplicateFolder = (folder: FolderItem): FolderItem | false => {
         const newFolder = add.folder({ name: folder.name + " copy", parentFolder: folder.parentFolder });
         for (let i = 1; i <= folder.numItems; i++) {
             const item = KT_ProjectDuplicate.__duplicateItems([folder.item(i)], "item");

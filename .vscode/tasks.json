@@ -1,0 +1,53 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Tests: kt-ae-is-checkers",
+            "type": "shell",
+            "command": "pnpm --filter kt-ae-is-checkers run debug-build-tests",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Tests: kt-ae-tools-project",
+            "type": "shell",
+            "command": "pnpm --filter kt-ae-tools-project run debug-build-tests",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Tests: kt-ae-tools-layers",
+            "type": "shell",
+            "command": "pnpm --filter kt-ae-tools-layers run debug-build-tests",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Tests: kt-testing-suite-ae",
+            "type": "shell",
+            "command": "pnpm --filter kt-testing-suite-ae run build-tests-debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Tests: kt-core",
+            "type": "shell",
+            "command": "pnpm --filter kt-core run debug-build-tests",
+            "problemMatcher": []
+        },
+         {
+            "label": "Build Tests: kt-io",
+            "type": "shell",
+            "command": "pnpm --filter kt-io run debug-build-tests",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Tests: kt-pr-tools-project",
+            "type": "shell",
+            "command": "pnpm --filter kt-pr-tools-project run debug-build-tests",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Tests: kt-testing-suite-core",
+            "type": "shell",
+            "command": "pnpm --filter kt-testing-suite-core run build-tests-debug",
+            "problemMatcher": []
+        }
+    ]
+}

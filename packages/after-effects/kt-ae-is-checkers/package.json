@@ -18,7 +18,7 @@
         "kt-core": "*"
     },
     "devDependencies": {
-        "kt-extendscript-builder": "*",
+        "kt-extendscript-builder": "workspace:*",
         "kt-testing-suite-ae": "*",
         "kt-testing-suite-core": "^1.7.6",
         "prettier": "^3.6.2"

@@ -17,12 +17,12 @@
         "README.md"
     ],
     "dependencies": {
-        "kt-ae-is-checkers": "^1.0.6",
-        "kt-core": "*"
+        "kt-ae-is-checkers": "workspace:*",
+        "kt-core": "workspace:*"
     },
     "devDependencies": {
-        "kt-ae-tools-project": "^1.0.20",
-        "kt-extendscript-builder": "*",
+        "kt-ae-tools-project": "workspace:*",
+        "kt-extendscript-builder": "workspace:*",
         "kt-testing-suite-ae": "*",
         "kt-testing-suite-core": "^1.7.7",
         "prettier": "^3.6.2"

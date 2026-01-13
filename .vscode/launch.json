@@ -1,0 +1,93 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-ae-is-checkers",
+            "script": "${workspaceFolder}/packages/after-effects/kt-ae-is-checkers/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-ae-is-checkers"
+        },
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-ae-tools-project",
+            "script": "${workspaceFolder}/packages/after-effects/kt-ae-project-tools/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-ae-tools-project",
+            "hostAppSpecifier": "aftereffects",
+            "engineName": "main"
+        },
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-ae-tools-layers",
+            "script": "${workspaceFolder}/packages/after-effects/kt-ae-tools-layers/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-ae-tools-layers",
+            "hostAppSpecifier": "aftereffects",
+            "engineName": "main"
+        },
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-testing-suite-ae",
+            "script": "${workspaceFolder}/packages/after-effects/kt-testing-suite-ae/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-testing-suite-ae"
+        },
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-core",
+            "script": "${workspaceFolder}/packages/common/kt-core/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-core"
+        },
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-io",
+            "script": "${workspaceFolder}/packages/common/kt-io/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-io"
+        },
+         {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-pr-tools-project",
+            "script": "${workspaceFolder}/packages/premiere/kt-pr-project-tools/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-pr-tools-project",
+            "hostAppSpecifier": "premierepro",
+            "engineName": "main"
+        },
+        {
+            "type": "extendscript-debug",
+            "request": "launch",
+            "name": "Debug: kt-testing-suite-core",
+            "script": "${workspaceFolder}/packages/common/kt-testing-suite-core/dist.test/index.test.js",
+            "hiddenTypes": ["prototype"],
+            "preLaunchTask": "Build Tests: kt-testing-suite-core"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug: kt-extendscript-builder (Vitest)",
+            "cwd": "${workspaceFolder}/packages/common/kt-extendscript-builder",
+            "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/vitest",
+            "args": ["run"],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+         {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug: kt-create-bolt-cep",
+            "cwd": "${workspaceFolder}/packages/common/kt-create-bolt-cep",
+            "program": "${workspaceFolder}/packages/common/kt-create-bolt-cep/dist/index.js",
+            "outFiles": ["${workspaceFolder}/packages/common/kt-create-bolt-cep/dist/**/*.js"]
+        }
+    ]
+}

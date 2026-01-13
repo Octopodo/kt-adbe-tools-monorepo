@@ -1,0 +1,9 @@
+{
+    "kt.launchConfigName": "Debug Build & Run Tests",
+    "prettier.tabWidth": 4,
+    "prettier.useTabs": false,
+    "prettier.printWidth": 120,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 4,
+}

@@ -105,7 +105,7 @@ describe("Performance Benchmark", () => {
     it("Solids: Should be ignored in main scan but found in find.solids", () => {
         KT_AeCache.scan();
         const solidsInCache = KT_AeCache.folders().getByName("Solids");
-        expect(solidsInCache.length).toBe(0);
+        expect(solidsInCache[0].numItems).toBe(0);
         const solids = KT_ProjectFind.solids({});
     });
 });
