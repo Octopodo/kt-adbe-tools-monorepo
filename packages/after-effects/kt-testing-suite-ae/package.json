@@ -14,11 +14,11 @@
         "tsconfig.json"
     ],
     "dependencies": {
-        "kt-core": "*"
+        "kt-core": "workspace:*"
     },
     "devDependencies": {
-        "kt-extendscript-builder": "^1.6.4",
-        "kt-testing-suite-core": "^1.6.3",
+        "kt-extendscript-builder": "workspace:*",
+        "kt-testing-suite-core": "workspace:*",
         "prettier": "^3.6.2"
     }
 }

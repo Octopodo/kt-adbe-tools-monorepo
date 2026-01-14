@@ -25,7 +25,6 @@ class __KT_ProjectRemove {
             }
             try {
                 const lc = cache;
-                $.write(lc);
                 cache.remove(item);
                 item.remove();
             } catch (e) {

@@ -17,9 +17,9 @@
         "README.md"
     ],
     "dependencies": {
-        "kt-ae-is-checkers": "^1.0.0",
-        "kt-core": "*",
-        "kt-io": "^1.0.5"
+        "kt-ae-is-checkers": "workspace:*",
+        "kt-core": "workspace:*",
+        "kt-io": "workspace:*"
     },
     "devDependencies": {
         "kt-extendscript-builder": "workspace:*",

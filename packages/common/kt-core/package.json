@@ -18,8 +18,8 @@
         "typescript": "^4.6.4"
     },
     "devDependencies": {
-        "kt-extendscript-builder": "^1.0.0",
-        "kt-testing-suite-core": "^1.7.7",
+        "kt-extendscript-builder": "workspace:*",
+        "kt-testing-suite-core": "workspace:*",
         "prettier": "^3.6.2"
     }
 }

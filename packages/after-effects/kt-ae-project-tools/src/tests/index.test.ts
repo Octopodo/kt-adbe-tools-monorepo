@@ -1,12 +1,12 @@
 // import "./add.test";
 // import "./find.test";
-import "./cacheBenchmark.test";
 // import "./move.test";
 // import "./path.test";
 // import "./duplicate.test";
 // import "./import.test";
 // import "./remove.test";
 // import "./render.test";
+import "./cacheBenchmark.test";
 // import "./lazyCache.test";
 // import "./debug.test";
 import { KT_Core } from "kt-core";

@@ -52,8 +52,7 @@ export class KT_CacheStore<T extends ICacheItem> {
             // Sanitize name to remove newlines if any, to preserve integrity
             const safeName = item.name.replace(/\n/g, "");
             // Only append to string if it's a new name
-            this._allNamesString +=
-                KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
+            this._allNamesString += KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
         }
         this._byName[item.name].push(item);
 
@@ -64,12 +63,29 @@ export class KT_CacheStore<T extends ICacheItem> {
 
     remove(item: T) {
         const idStr = item.id.toString();
+        const path = this._pathsById[idStr];
 
-        // Remove from items array
-        for (let i = 0; i < this._items.length; i++) {
-            if (this._items[i].id.toString() === idStr) {
+        // Remove from items array, including self-healing for invalid objects
+        // Iterate through entire array to clean up all invalid objects encountered
+        let i = 0;
+        while (i < this._items.length) {
+            let shouldRemove = false;
+            let isInvalid = false;
+
+            try {
+                const currentIdStr = this._items[i].id.toString();
+                shouldRemove = currentIdStr === idStr;
+            } catch (e) {
+                // Item is invalid, mark for removal
+                shouldRemove = true;
+                isInvalid = true;
+            }
+
+            if (shouldRemove) {
                 this._items.splice(i, 1);
-                break;
+                // Don't increment i, check the same index again (which now has the next item)
+            } else {
+                i++;
             }
         }
 
@@ -78,34 +94,143 @@ export class KT_CacheStore<T extends ICacheItem> {
 
         // Remove from Path Index
         // Use our internal index for O(1) access
-        const path = this._pathsById[idStr] || this.pathUtils.get(item);
-
-        if (this._byPath[path] && this._byPath[path].id.toString() === idStr) {
-            delete this._byPath[path];
+        if (path && this._byPath[path]) {
+            try {
+                if (this._byPath[path].id.toString() === idStr) {
+                    delete this._byPath[path];
+                }
+            } catch (e) {
+                // If the item in path index is invalid, we should probably delete it if it matches context,
+                // or just delete it anyway since we are removing 'item'.
+                // If accessing id failed, it means the object at that path is dead.
+                // If the dead object was OUR item, good. If it was another dead item occupying the path (unlikely),
+                // clearing it is also self-healing.
+                if (this._byPath[path]) {
+                    delete this._byPath[path];
+                }
+            }
         }
         delete this._pathsById[idStr];
 
         // Remove from Name Index
-        if (this._byName[item.name]) {
-            const arr = this._byName[item.name];
-            for (let i = 0; i < arr.length; i++) {
-                if (arr[i].id.toString() === idStr) {
-                    arr.splice(i, 1);
-                    break;
+        try {
+            if (this._byName[item.name]) {
+                const arr = this._byName[item.name];
+                for (let i = 0; i < arr.length; i++) {
+                    try {
+                        if (arr[i].id.toString() === idStr) {
+                            arr.splice(i, 1);
+                            break;
+                        }
+                    } catch (e) {
+                        // Invalid item in name array, clean it up
+                        arr.splice(i, 1);
+                        i--;
+                    }
+                }
+                // Logic to clean up _allNamesString if name is no longer used
+                if (arr.length === 0) {
+                    delete this._byName[item.name];
+                    const safeName = item.name.replace(/\n/g, "");
+                    const strToRemove = KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
+                    // We use split/join to remove all occurrences
+                    this._allNamesString = this._allNamesString.split(strToRemove).join("");
                 }
             }
-            // Logic to clean up _allNamesString if name is no longer used
-            if (arr.length === 0) {
-                delete this._byName[item.name];
-                const safeName = item.name.replace(/\n/g, "");
-                const strToRemove =
-                    KT_CacheStore.SEPARATOR +
-                    safeName +
-                    KT_CacheStore.SEPARATOR;
-                // We use split/join to remove all occurrences
-                this._allNamesString = this._allNamesString
-                    .split(strToRemove)
-                    .join("");
+        } catch (e) {
+            // If item.name throws (invalid object), we can't clean up the name index properly
+            // But the item is already removed from _items, _byId, and _byPath
+        }
+
+        // Cascade: if item is a container, remove all children
+        // This handles the critical AE/Premiere case where deleting a folder invalidates all children
+        try {
+            if (path && this.pathUtils.isContainer(item)) {
+                const separator = this.pathUtils.getSeparator();
+                const childPrefix = path + separator;
+                this.removeByPathPrefix(childPrefix);
+            }
+        } catch (e) {
+            // If we can't determine if it's a container, still try to remove potential children by path
+            if (path) {
+                const separator = this.pathUtils.getSeparator();
+                const childPrefix = path + separator;
+                this.removeByPathPrefix(childPrefix);
+            }
+        }
+    }
+
+    /**
+     * Removes all items whose path starts with the given prefix.
+     * Used for cascading deletions when folders are removed.
+     */
+    private removeByPathPrefix(prefix: string) {
+        // Collect items to remove (can't modify _byPath while iterating it)
+        const itemsToRemove: T[] = [];
+
+        for (const path in this._byPath) {
+            if (this._byPath.hasOwnProperty(path)) {
+                if (path.indexOf(prefix) === 0) {
+                    itemsToRemove.push(this._byPath[path]);
+                }
+            }
+        }
+
+        // Remove each item (this will handle all index cleanup)
+        for (let i = 0; i < itemsToRemove.length; i++) {
+            const item = itemsToRemove[i];
+            try {
+                const idStr = item.id.toString();
+                const itemPath = this._pathsById[idStr];
+
+                // Remove from _items array
+                for (let j = 0; j < this._items.length; j++) {
+                    try {
+                        if (this._items[j].id.toString() === idStr) {
+                            this._items.splice(j, 1);
+                            break;
+                        }
+                    } catch (e) {
+                        // Invalid item, remove it
+                        this._items.splice(j, 1);
+                        j--;
+                    }
+                }
+
+                // Remove from indices
+                delete this._byId[idStr];
+                if (itemPath) {
+                    delete this._byPath[itemPath];
+                }
+                delete this._pathsById[idStr];
+
+                // Remove from name index
+                try {
+                    if (this._byName[item.name]) {
+                        const arr = this._byName[item.name];
+                        for (let k = 0; k < arr.length; k++) {
+                            try {
+                                if (arr[k].id.toString() === idStr) {
+                                    arr.splice(k, 1);
+                                    break;
+                                }
+                            } catch (e) {
+                                arr.splice(k, 1);
+                                k--;
+                            }
+                        }
+                        if (arr.length === 0) {
+                            delete this._byName[item.name];
+                            const safeName = item.name.replace(/\n/g, "");
+                            const strToRemove = KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
+                            this._allNamesString = this._allNamesString.split(strToRemove).join("");
+                        }
+                    }
+                } catch (e) {
+                    // Can't access item.name, skip name index cleanup
+                }
+            } catch (e) {
+                // Item is completely invalid, but we already tried to remove it from indices
             }
         }
     }
@@ -165,30 +290,30 @@ export class KT_CacheStore<T extends ICacheItem> {
             if (arr.length === 0) {
                 delete this._byName[oldName];
                 const safeName = oldName.replace(/\n/g, "");
-                const strToRemove =
-                    KT_CacheStore.SEPARATOR +
-                    safeName +
-                    KT_CacheStore.SEPARATOR;
-                this._allNamesString = this._allNamesString
-                    .split(strToRemove)
-                    .join("");
+                const strToRemove = KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
+                this._allNamesString = this._allNamesString.split(strToRemove).join("");
             }
         }
 
         if (!this._byName[newName]) {
             this._byName[newName] = [];
             const safeName = newName.replace(/\n/g, "");
-            this._allNamesString +=
-                KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
+            this._allNamesString += KT_CacheStore.SEPARATOR + safeName + KT_CacheStore.SEPARATOR;
         }
         this._byName[newName].push(item);
 
         // Update Path Index
         const parentPath = this.pathUtils.getParentPath(oldPath);
         const separator = this.pathUtils.getSeparator();
-        const newPath = parentPath
-            ? parentPath + separator + newName
-            : separator + newName;
+        // Handle root parent case: if parentPath is "/" we don't add another separator
+        let newPath: string;
+        if (!parentPath || parentPath === "") {
+            newPath = separator + newName;
+        } else if (parentPath === separator) {
+            newPath = separator + newName;
+        } else {
+            newPath = parentPath + separator + newName;
+        }
 
         if (this._byPath[oldPath]) delete this._byPath[oldPath];
         this._byPath[newPath] = item;
@@ -264,25 +389,16 @@ export class KT_CacheStore<T extends ICacheItem> {
             const matchIndex = match.index;
 
             // Find start separator (search backwards from matchIndex)
-            const startSepIndex = this._allNamesString.lastIndexOf(
-                KT_CacheStore.SEPARATOR,
-                matchIndex
-            );
+            const startSepIndex = this._allNamesString.lastIndexOf(KT_CacheStore.SEPARATOR, matchIndex);
 
             // Find end separator (search forwards from matchIndex)
             // Note: We search from matchIndex to ensure we find the newline AFTER the match start
             // If match contains newline (unlikely with .), we still want the binding newlines
-            const endSepIndex = this._allNamesString.indexOf(
-                KT_CacheStore.SEPARATOR,
-                matchIndex
-            );
+            const endSepIndex = this._allNamesString.indexOf(KT_CacheStore.SEPARATOR, matchIndex);
 
             if (startSepIndex !== -1 && endSepIndex !== -1) {
                 // Extract name (excluding separators)
-                const name = this._allNamesString.substring(
-                    startSepIndex + 1,
-                    endSepIndex
-                );
+                const name = this._allNamesString.substring(startSepIndex + 1, endSepIndex);
 
                 // Double check if name is valid and not empty (e.g. if we matched between double separators)
                 if (name && !uniqueNames[name]) {
@@ -354,11 +470,7 @@ export class KT_LazyCache<T extends ICacheItem> {
 
     init = (force: boolean = false): void => {
         const currentCount = this._getNumItems();
-        if (
-            !this._initialized ||
-            force ||
-            currentCount !== this._projectItemCount
-        ) {
+        if (!this._initialized || force || currentCount !== this._projectItemCount) {
             this.scan();
         }
     };
@@ -436,10 +548,7 @@ export class KT_LazyCache<T extends ICacheItem> {
             // Sub-cache updates
             // We iterate all sub-caches to ensure consistency
             for (const key in this.subCaches) {
-                if (
-                    this.checkers[key](item) ||
-                    this.subCaches[key].getById(item.id.toString())
-                ) {
+                if (this.checkers[key](item) || this.subCaches[key].getById(item.id.toString())) {
                     this.subCaches[key].update(item, newPath);
                 }
             }
@@ -468,11 +577,28 @@ export class KT_LazyCache<T extends ICacheItem> {
     rename = (item: T, newName: string): void => {
         if (!this._initialized) return;
 
+        // Get the old path before renaming
+        const idStr = item.id.toString();
+        const oldPath = this.allItems.getPathById(idStr);
+
+        // Rename in main cache (this handles cascading for all items)
         this.allItems.rename(item, newName);
 
+        // Get the new path after renaming
+        const newPath = this.allItems.getPathById(idStr);
+
+        // Update sub-caches
         for (const key in this.subCaches) {
-            if (this.subCaches[key].getById(item.id.toString())) {
+            // If the item itself is in this sub-cache, rename it
+            if (this.subCaches[key].getById(idStr)) {
                 this.subCaches[key].rename(item, newName);
+            } else if (oldPath && newPath && this.pathUtils.isContainer(item)) {
+                // If item is a container but not in this sub-cache, its children might be
+                // Update paths of all children in this sub-cache
+                const separator = this.pathUtils.getSeparator();
+                const oldPrefix = oldPath + separator;
+                const newPrefix = newPath + separator;
+                this.subCaches[key].renamePathPrefix(oldPrefix, newPrefix);
             }
         }
     };

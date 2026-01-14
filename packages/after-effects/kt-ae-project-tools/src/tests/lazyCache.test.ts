@@ -186,7 +186,7 @@ describe("KT_AeCache Implementation", () => {
             const foundNames = results.map((i) => i.name);
 
             // Debug output to understand failure
-            $.writeln("    Found Names: " + foundNames.toString());
+            // $.writeln("    Found Names: " + foundNames.toString());
 
             let found1 = false;
             let found2 = false;

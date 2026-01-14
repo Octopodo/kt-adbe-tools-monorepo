@@ -262,161 +262,161 @@ describe("KT_ProjectImport", () => {
         });
     });
 
-    // describe("options handling", () => {
-    //     it("should handle parent folder option", () => {
-    //         const testFolder = KT_ProjectAdd.folder({ name: "ImportTestFolder" });
-    //         const audioPath = IO.path.join(audioFolder, "audio_1.wav");
-    //         const result = KT_ProjectImport.files({
-    //             path: audioPath,
-    //             parent: testFolder,
-    //         });
-    //         expect(result instanceof Array).toBe(true);
-    //         importedItems.push(...result, testFolder);
-    //     });
+    describe("options handling", () => {
+        it("should handle parent folder option", () => {
+            const testFolder = KT_ProjectAdd.folder({ name: "ImportTestFolder" });
+            const audioPath = IO.path.join(audioFolder, "audio_1.wav");
+            const result = KT_ProjectImport.files({
+                path: audioPath,
+                parent: testFolder,
+            });
+            expect(result instanceof Array).toBe(true);
+            importedItems.push(...result, testFolder);
+        });
 
-    //     it("should handle toComp option", () => {
-    //         const imagePath = IO.path.join(imageFolder, "image_1.jpg");
-    //         const result = KT_ProjectImport.files({
-    //             path: imagePath,
-    //             toComp: true,
-    //         });
-    //         expect(result instanceof Array).toBe(true);
-    //         const compItems = KT_ProjectFind.comps({ name: "image_1" });
-    //         expect(compItems.length).toBe(1);
+        it("should handle toComp option", () => {
+            const imagePath = IO.path.join(imageFolder, "image_1.jpg");
+            const result = KT_ProjectImport.files({
+                path: imagePath,
+                toComp: true,
+            });
+            expect(result instanceof Array).toBe(true);
+            const compItems = KT_ProjectFind.comps({ name: "image_1" });
+            expect(compItems.length).toBe(1);
 
-    //         importedItems.push(...result, ...compItems);
-    //     });
-    // });
+            importedItems.push(...result, ...compItems);
+        });
+    });
 
-    // describe("error handling", () => {
-    //     it("should handle invalid paths", () => {
-    //         const result = KT_ProjectImport.files({ path: "invalid/path.xyz" });
-    //         expect(result instanceof Array).toBe(true);
-    //         expect(result.length).toBe(0);
-    //     });
+    describe("error handling", () => {
+        it("should handle invalid paths", () => {
+            const result = KT_ProjectImport.files({ path: "invalid/path.xyz" });
+            expect(result instanceof Array).toBe(true);
+            expect(result.length).toBe(0);
+        });
 
-    //     it("should handle empty path array", () => {
-    //         const result = KT_ProjectImport.files({ path: [] });
-    //         expect(result instanceof Array).toBe(true);
-    //         expect(result.length).toBe(0);
-    //     });
-    // });
+        it("should handle empty path array", () => {
+            const result = KT_ProjectImport.files({ path: [] });
+            expect(result instanceof Array).toBe(true);
+            expect(result.length).toBe(0);
+        });
+    });
 
-    // describe("footageFolder and compFolder options", () => {
-    //     afterEach(() => {
-    //         for (let i = 0, len = importedItems.length; i < len; i++) {
-    //             KT_ProjectRemove.item(importedItems[i]);
-    //         }
-    //         importedItems.length = 0;
-    //     });
-    //     it("should handle footageFolder option", () => {
-    //         const audioPath = IO.path.join(audioFolder, "audio_1.wav");
-    //         const result = KT_ProjectImport.footage({
-    //             path: audioPath,
-    //             footageFolder: "FootageTarget",
-    //         });
-    //         expect(result instanceof Array).toBe(true);
-    //         const footageFolders = KT_ProjectFind.folders({ name: "FootageTarget" });
-    //         expect(footageFolders.length).toBe(1);
-    //         const children = footageFolders[0].items;
-    //         expect(children.length).toBeGreaterThan(0);
-    //         expect(children[1]).toBe(result[0]);
-    //         importedItems.push(...result, ...footageFolders);
-    //     });
-    //     it("should handle compFolder option", () => {
-    //         const imagePath = IO.path.join(imageFolder, "image_1.jpg");
-    //         const result = KT_ProjectImport.files({
-    //             path: imagePath,
-    //             toComp: true,
-    //             compFolder: "CompTarget",
-    //         });
-    //         expect(result instanceof Array).toBe(true);
-    //         const compFolders = KT_ProjectFind.folders({ name: "CompTarget" });
-    //         expect(compFolders.length).toBe(1);
-    //         const children = compFolders[0].items;
-    //         const compItem = KT_ProjectFind.comps({ name: "image_1" })[0];
-    //         expect(compItem).toBeDefined();
-    //         expect(children.length).toBeGreaterThan(0);
-    //         expect(children[1]).toBe(compItem);
-    //         importedItems.push(...result, ...compFolders);
-    //     });
+    describe("footageFolder and compFolder options", () => {
+        afterEach(() => {
+            for (let i = 0, len = importedItems.length; i < len; i++) {
+                KT_ProjectRemove.item(importedItems[i]);
+            }
+            importedItems.length = 0;
+        });
+        it("should handle footageFolder option", () => {
+            const audioPath = IO.path.join(audioFolder, "audio_1.wav");
+            const result = KT_ProjectImport.footage({
+                path: audioPath,
+                footageFolder: "FootageTarget",
+            });
+            expect(result instanceof Array).toBe(true);
+            const footageFolders = KT_ProjectFind.folders({ name: "FootageTarget" });
+            expect(footageFolders.length).toBe(1);
+            const children = footageFolders[0].items;
+            expect(children.length).toBeGreaterThan(0);
+            expect(children[1]).toBe(result[0]);
+            importedItems.push(...result, ...footageFolders);
+        });
+        it("should handle compFolder option", () => {
+            const imagePath = IO.path.join(imageFolder, "image_1.jpg");
+            const result = KT_ProjectImport.files({
+                path: imagePath,
+                toComp: true,
+                compFolder: "CompTarget",
+            });
+            expect(result instanceof Array).toBe(true);
+            const compFolders = KT_ProjectFind.folders({ name: "CompTarget" });
+            expect(compFolders.length).toBe(1);
+            const children = compFolders[0].items;
+            const compItem = KT_ProjectFind.comps({ name: "image_1" })[0];
+            expect(compItem).toBeDefined();
+            expect(children.length).toBeGreaterThan(0);
+            expect(children[1]).toBe(compItem);
+            importedItems.push(...result, ...compFolders);
+        });
 
-    //     it("should handle both footageFolder and compFolder options together", () => {
-    //         const audioPath = IO.path.join(audioFolder, "audio_1.wav");
-    //         const imagePath = IO.path.join(imageFolder, "image_1.jpg");
-    //         const result = KT_ProjectImport.files({
-    //             path: [audioPath, imagePath],
-    //             toComp: true,
-    //             footageFolder: "FootageTarget",
-    //             compFolder: "CompTarget",
-    //         });
-    //         expect(result instanceof Array).toBe(true);
-    //         const footageFolders = KT_ProjectFind.folders({ name: "FootageTarget" });
-    //         expect(footageFolders.length).toBe(1);
-    //         const compFolders = KT_ProjectFind.folders({ name: "CompTarget" });
-    //         expect(compFolders.length).toBe(1);
-    //         const footageChildren = footageFolders[0].items;
-    //         const compChildren = compFolders[0].items;
-    //         const imageCompItem = KT_ProjectFind.comps({ name: "image_1" })[0];
-    //         const audioCompItem = KT_ProjectFind.comps({ name: "audio_1" })[0];
-    //         const imageFootageItem = KT_ProjectFind.footage({ name: "image_1.jpg" })[0];
-    //         const audioFootageItem = KT_ProjectFind.footage({ name: "audio_1.wav" })[0];
-    //         expect(imageCompItem).toBeDefined();
-    //         expect(audioCompItem).toBeDefined();
-    //         expect(imageFootageItem).toBeDefined();
-    //         expect(audioFootageItem).toBeDefined();
-    //         expect(footageChildren.length).toBeGreaterThan(0);
-    //         expect(compChildren.length).toBeGreaterThan(0);
-    //         expect(imageCompItem.parentFolder).toBe(compFolders[0]);
-    //         expect(audioCompItem.parentFolder).toBe(compFolders[0]);
-    //         expect(imageFootageItem.parentFolder).toBe(footageFolders[0]);
-    //         expect(audioFootageItem.parentFolder).toBe(footageFolders[0]);
-    //         importedItems.push(...result, ...footageFolders, ...compFolders);
-    //     });
-    // });
-    // describe("Return as", () => {
-    //     it("should return imported items as a comps when returnAs is 'comps'", () => {
-    //         const imagePath1 = IO.path.join(imageFolder, "image_1.jpg");
-    //         const imagePath2 = IO.path.join(imageFolder, "image_2.jpg");
-    //         const result = KT_ProjectImport.files({
-    //             path: [imagePath1, imagePath2],
-    //             toComp: true,
-    //             returnAs: "comps",
-    //         });
-    //         expect(result instanceof Array).toBe(true);
-    //         expect(result.length).toBeGreaterThanOrEqual(2);
-    //         for (let i = 0; i < result.length; i++) {
-    //             expect(is.comp(result[i])).toBe(true);
-    //         }
-    //         const footage1 = KT_ProjectFind.footage({ name: "image_1.jpg" });
-    //         const footage2 = KT_ProjectFind.footage({ name: "image_2.jpg" });
-    //         importedItems.push(...result, ...footage1, ...footage2);
-    //     });
-    // });
+        it("should handle both footageFolder and compFolder options together", () => {
+            const audioPath = IO.path.join(audioFolder, "audio_1.wav");
+            const imagePath = IO.path.join(imageFolder, "image_1.jpg");
+            const result = KT_ProjectImport.files({
+                path: [audioPath, imagePath],
+                toComp: true,
+                footageFolder: "FootageTarget",
+                compFolder: "CompTarget",
+            });
+            expect(result instanceof Array).toBe(true);
+            const footageFolders = KT_ProjectFind.folders({ name: "FootageTarget" });
+            expect(footageFolders.length).toBe(1);
+            const compFolders = KT_ProjectFind.folders({ name: "CompTarget" });
+            expect(compFolders.length).toBe(1);
+            const footageChildren = footageFolders[0].items;
+            const compChildren = compFolders[0].items;
+            const imageCompItem = KT_ProjectFind.comps({ name: "image_1" })[0];
+            const audioCompItem = KT_ProjectFind.comps({ name: "audio_1" })[0];
+            const imageFootageItem = KT_ProjectFind.footage({ name: "image_1.jpg" })[0];
+            const audioFootageItem = KT_ProjectFind.footage({ name: "audio_1.wav" })[0];
+            expect(imageCompItem).toBeDefined();
+            expect(audioCompItem).toBeDefined();
+            expect(imageFootageItem).toBeDefined();
+            expect(audioFootageItem).toBeDefined();
+            expect(footageChildren.length).toBeGreaterThan(0);
+            expect(compChildren.length).toBeGreaterThan(0);
+            expect(imageCompItem.parentFolder).toBe(compFolders[0]);
+            expect(audioCompItem.parentFolder).toBe(compFolders[0]);
+            expect(imageFootageItem.parentFolder).toBe(footageFolders[0]);
+            expect(audioFootageItem.parentFolder).toBe(footageFolders[0]);
+            importedItems.push(...result, ...footageFolders, ...compFolders);
+        });
+    });
+    describe("Return as", () => {
+        it("should return imported items as a comps when returnAs is 'comps'", () => {
+            const imagePath1 = IO.path.join(imageFolder, "image_1.jpg");
+            const imagePath2 = IO.path.join(imageFolder, "image_2.jpg");
+            const result = KT_ProjectImport.files({
+                path: [imagePath1, imagePath2],
+                toComp: true,
+                returnAs: "comps",
+            });
+            expect(result instanceof Array).toBe(true);
+            expect(result.length).toBeGreaterThanOrEqual(2);
+            for (let i = 0; i < result.length; i++) {
+                expect(is.comp(result[i])).toBe(true);
+            }
+            const footage1 = KT_ProjectFind.footage({ name: "image_1.jpg" });
+            const footage2 = KT_ProjectFind.footage({ name: "image_2.jpg" });
+            importedItems.push(...result, ...footage1, ...footage2);
+        });
+    });
 
-    // it("sould create a comp from footage with video duration", () => {
-    //     const videoPath = IO.path.join(videoFolder, "video_1.mp4");
-    //     const comps = KT_ProjectImport.videos({ path: videoPath, toComp: true, returnAs: "comp" });
-    //     expect(comps instanceof Array).toBe(true);
-    //     if (!(comps[0] instanceof CompItem)) throwError("Imported item is not a CompItem");
-    //     const compItem = comps[0];
-    //     const footageDuration = (compItem.layers[1] as AVLayer).source.duration;
-    //     expect(is.comp(compItem)).toBe(true);
-    //     expect(compItem.duration).toBe(footageDuration);
-    //     const footage = KT_ProjectFind.footage({ name: "video_1.mp4" });
-    //     importedItems.push(...comps, ...footage);
-    // });
+    it("sould create a comp from footage with video duration", () => {
+        const videoPath = IO.path.join(videoFolder, "video_1.mp4");
+        const comps = KT_ProjectImport.videos({ path: videoPath, toComp: true, returnAs: "comp" });
+        expect(comps instanceof Array).toBe(true);
+        if (!(comps[0] instanceof CompItem)) throwError("Imported item is not a CompItem");
+        const compItem = comps[0];
+        const footageDuration = (compItem.layers[1] as AVLayer).source.duration;
+        expect(is.comp(compItem)).toBe(true);
+        expect(compItem.duration).toBe(footageDuration);
+        const footage = KT_ProjectFind.footage({ name: "video_1.mp4" });
+        importedItems.push(...comps, ...footage);
+    });
 
-    // it("sould create a comp from footage with image default duration", () => {
-    //     const imagePath = IO.path.join(imageFolder, "image_1.jpg");
-    //     const comps = KT_ProjectImport.images({ path: imagePath, toComp: true, returnAs: "comp" });
-    //     expect(comps instanceof Array).toBe(true);
-    //     if (!(comps[0] instanceof CompItem)) throwError("Imported item is not a CompItem");
-    //     const compItem = comps[0];
-    //     if (!is.comp(compItem)) throwError("Imported item is not a CompItem");
-    //     const defaultImageDuration = 10; // As per KT_ProjectAdd default
-    //     expect(compItem.duration).toBe(defaultImageDuration);
-    //     const footage = KT_ProjectFind.footage({ name: "image_1.jpg" });
-    //     importedItems.push(...comps, ...footage);
-    // });
+    it("sould create a comp from footage with image default duration", () => {
+        const imagePath = IO.path.join(imageFolder, "image_1.jpg");
+        const comps = KT_ProjectImport.images({ path: imagePath, toComp: true, returnAs: "comp" });
+        expect(comps instanceof Array).toBe(true);
+        if (!(comps[0] instanceof CompItem)) throwError("Imported item is not a CompItem");
+        const compItem = comps[0];
+        if (!is.comp(compItem)) throwError("Imported item is not a CompItem");
+        const defaultImageDuration = 10; // As per KT_ProjectAdd default
+        expect(compItem.duration).toBe(defaultImageDuration);
+        const footage = KT_ProjectFind.footage({ name: "image_1.jpg" });
+        importedItems.push(...comps, ...footage);
+    });
 });
