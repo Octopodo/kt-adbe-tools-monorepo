@@ -1,6 +1,6 @@
-import { TestReporter, TestResult, SuiteResult } from './types';
-import { Suite, Test } from '../types';
-import { ConsoleReporter } from './ConsoleReporter';
+import { TestReporter, TestResult, SuiteResult, VerbosityLevel, VerbosityOptions } from "./types";
+import { Suite, Test } from "../types";
+import { ConsoleReporter } from "./ConsoleReporter";
 
 export class JSONReporter implements TestReporter {
     private rootSuites: SuiteResult[] = [];
@@ -24,7 +24,7 @@ export class JSONReporter implements TestReporter {
         const suiteResult: SuiteResult = {
             description: suite.description,
             tests: [],
-            suites: []
+            suites: [],
         };
 
         if (this.suiteStack.length > 0) {
@@ -63,24 +63,28 @@ export class JSONReporter implements TestReporter {
 
         const output = {
             stats: results,
-            suites: this.rootSuites
+            suites: this.rootSuites,
         };
-        
+
         const jsonString = JSON.stringify(output, null, 2);
 
         if (this.outputPath) {
             try {
                 const f = new File(this.outputPath);
-                f.open('w');
+                f.open("w");
                 f.write(jsonString);
                 f.close();
             } catch (e: any) {
-                 $.writeln(`    ⚠️ Error writing JSON report to ${this.outputPath}: ${e.message}`);
+                $.writeln(`    ⚠️ Error writing JSON report to ${this.outputPath}: ${e.message}`);
             }
         } else {
-            $.writeln('JSON_OUTPUT_START');
+            $.writeln("JSON_OUTPUT_START");
             $.writeln(jsonString);
-            $.writeln('JSON_OUTPUT_END');
+            $.writeln("JSON_OUTPUT_END");
         }
+    }
+
+    setVerbosity(level: VerbosityLevel, options?: Partial<VerbosityOptions>): void {
+        this.consoleReporter.setVerbosity(level, options);
     }
 }

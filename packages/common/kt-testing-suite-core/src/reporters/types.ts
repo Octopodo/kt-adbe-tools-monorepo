@@ -1,8 +1,17 @@
-import { Suite, Test } from '../types';
+import { Suite, Test } from "../types";
+
+export type VerbosityLevel = 0 | 1 | 2 | 3;
+
+export interface VerbosityOptions {
+    individualTests: boolean;
+    perSuiteSummary: boolean;
+    globalSummary: boolean;
+    executionTime?: boolean;
+}
 
 export interface TestResult {
     name: string;
-    status: 'passed' | 'failed' | 'skipped';
+    status: "passed" | "failed" | "skipped";
     error?: {
         message: string;
         fileName?: string;
@@ -24,4 +33,5 @@ export interface TestReporter {
     onTestEnd(test: Test, result: TestResult): void;
     onSuiteEnd(suite: Suite): void;
     onFinished(results: { passed: number; failed: number; total: number }): void;
+    setVerbosity(level: VerbosityLevel, options?: Partial<VerbosityOptions>): void;
 }
